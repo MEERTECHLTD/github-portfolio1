@@ -9,7 +9,7 @@ interface SpotlightCardProps {
   as?: 'div' | 'article'
 }
 
-/** Glass card with a cursor-following radial highlight. Pure CSS vars — no re-renders. */
+/** Glass card with a cursor-following radial highlight. Pure CSS vars, no re-renders. */
 export function SpotlightCard({ children, className, as = 'div' }: SpotlightCardProps) {
   const ref = useRef<HTMLDivElement>(null)
   const Comp = as

@@ -9,6 +9,9 @@
 /out/
 next-env.d.ts
 
+# local reports and notes, never published
+/reports
+
 # production
 /build
 /dist

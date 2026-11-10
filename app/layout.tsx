@@ -3,7 +3,7 @@ import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import './globals.css'
 import { site, siteUrl } from '@/lib/site'
-import { seo } from '@/content'
+import { pageMeta } from '@/lib/seo'
 import { Backdrop } from '@/components/layout/Backdrop'
 import { Nav } from '@/components/layout/Nav'
 import { Footer } from '@/components/layout/Footer'
@@ -11,30 +11,18 @@ import { ScrollProgress } from '@/components/layout/ScrollProgress'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: seo.title,
-    template: `%s · ${site.name}`,
-  },
-  description: seo.description,
-  applicationName: `${site.name} · Portfolio`,
+  ...pageMeta({
+    title: `${site.fullName}: AI systems engineer and software architect`,
+    description: site.description,
+    path: '/',
+  }),
+  applicationName: `${site.fullName}: portfolio`,
   authors: [{ name: site.fullName, url: siteUrl }],
   creator: site.fullName,
-  keywords: seo.keywords,
-  openGraph: {
-    type: 'website',
-    url: siteUrl,
-    title: seo.ogTitle,
-    description: seo.ogDescription,
-    siteName: site.name,
+  icons: {
+    icon: [{ url: '/icon.png', type: 'image/png', sizes: '256x256' }],
+    apple: [{ url: '/apple-touch-icon.png' }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: seo.ogTitle,
-    description: seo.ogDescription,
-    creator: '@MEERTECHLtd',
-  },
-  robots: { index: true, follow: true },
-  alternates: { canonical: siteUrl },
 }
 
 export const viewport: Viewport = {
@@ -46,6 +34,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+      <head>
+        <link rel="me" href={site.links.github} />
+        <link rel="me" href={site.links.linkedin} />
+      </head>
       <body className="min-h-screen font-sans antialiased">
         <a
           href="#main"

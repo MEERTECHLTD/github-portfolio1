@@ -2,7 +2,7 @@
   "name": "mahmud-madobi-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfolio of Mahmud Madobi — AI Systems Engineer & Founder of Meertech Ltd",
+  "description": "Portfolio of Mahmud Sani Madobi, AI systems engineer and founder of MeerTech Ltd",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

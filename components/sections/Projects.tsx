@@ -1,23 +1,21 @@
-'use client'
-
-import { useMemo, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 import { ProjectCard } from './ProjectCard'
+import { ProjectsGrid } from './ProjectsGrid'
 import { Reveal } from '@/components/ui/Reveal'
-import { cn } from '@/lib/utils'
-import type { Project } from '@/content/types'
+import { DOMAINS, type Domain, type Project } from '@/content/projects'
 
-const ALL = 'All'
+interface ProjectsProps {
+  projects: Project[]
+  total: number
+  eyebrow: string
+  title: string
+  intro: string
+}
 
-export function Projects({ projects, eyebrow, title, intro }: { projects: Project[]; eyebrow: string; title: string; intro: string }) {
-  const categories = useMemo(() => {
-    const set = new Set(projects.map((p) => p.category))
-    return [ALL, ...Array.from(set)]
-  }, [projects])
-
-  const [active, setActive] = useState<string>(ALL)
-
-  const filtered = active === ALL ? projects : projects.filter((p) => p.category === active)
+export function Projects({ projects, total, eyebrow, title, intro }: ProjectsProps) {
+  const present = new Set(projects.flatMap((p) => p.domains))
+  const domains = (Object.keys(DOMAINS) as Domain[]).filter((d) => present.has(d)).map((d) => ({ id: d, label: DOMAINS[d].label }))
 
   return (
     <section id="work" className="relative scroll-mt-24 py-20 sm:py-28">
@@ -33,41 +31,22 @@ export function Projects({ projects, eyebrow, title, intro }: { projects: Projec
           </div>
         </Reveal>
 
-        <Reveal delay={0.05}>
-          <div className="mb-10 flex flex-wrap gap-2">
-            {categories.map((c) => (
-              <button
-                key={c}
-                onClick={() => setActive(c)}
-                className={cn(
-                  'rounded-full border px-4 py-1.5 text-sm transition-all',
-                  active === c
-                    ? 'border-white/20 bg-white/[0.08] text-zinc-50'
-                    : 'border-white/[0.07] bg-white/[0.02] text-zinc-400 hover:text-zinc-200',
-                )}
-              >
-                {c === ALL ? c : c.replace(' & ', ' / ').split(' / ')[0]}
-              </button>
-            ))}
+        <ProjectsGrid
+          domains={domains}
+          items={projects.map((p) => ({ slug: p.slug, domains: p.domains, status: p.status, card: <ProjectCard project={p} /> }))}
+        />
+
+        <Reveal>
+          <div className="mt-10">
+            <Link
+              href="/work"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-6 py-3 text-sm font-semibold text-zinc-100 transition-colors hover:bg-white/[0.07]"
+            >
+              All {total} systems, with their evidence
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
           </div>
         </Reveal>
-
-        <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((p) => (
-              <motion.div
-                key={p.slug}
-                layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <ProjectCard project={p} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
       </div>
     </section>
   )

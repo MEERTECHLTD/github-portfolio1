@@ -1,10 +1,15 @@
 import type { MetadataRoute } from 'next'
-import { siteUrl } from '@/lib/site'
+import { SITE } from '@/content/site'
+import { projects } from '@/content/projects'
+import { getNotes } from '@/lib/writing'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date('2026-06-07')
   return [
-    { url: siteUrl, lastModified: now, changeFrequency: 'monthly', priority: 1 },
-    { url: `${siteUrl}/resume`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE.origin}/` },
+    { url: `${SITE.origin}/work` },
+    { url: `${SITE.origin}/writing` },
+    { url: `${SITE.origin}/resume` },
+    ...projects.map((p) => ({ url: `${SITE.origin}/work/${p.slug}` })),
+    ...getNotes().map((n) => ({ url: `${SITE.origin}/writing/${n.slug}`, lastModified: n.date })),
   ]
 }

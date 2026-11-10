@@ -2,11 +2,12 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: 'avatars.githubusercontent.com' },
-      { protocol: 'https', hostname: 'raw.githubusercontent.com' },
-    ],
+  async redirects() {
+    return [
+      { source: '/cv', destination: '/resume', permanent: true },
+      { source: '/projects', destination: '/work', permanent: true },
+      { source: '/opengraph-image', destination: '/og/home.png', permanent: true },
+    ]
   },
   async headers() {
     return [
